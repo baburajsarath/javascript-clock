@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Clock Using javascript</title>
+</head>
+<body>
+
+    <div class="clock">
+
+    <div class="numbers"></div>
+
+    <div class="hand hour" id="hour-hand"></div>
+    <div class="hand minute" id="minute-hand"></div>
+    <div class="hand second" id="second-hand"></div>
+
+</div>
+<style>
+
+    body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:whitesmoke;
+    margin:0;
+}
+
+/* CLOCK BODY */
+.clock{
+    width:300px;
+    height:300px;
+    border:12px solid black;
+    border-radius:50%;
+    position:relative;
+    background:white;
+}
+
+/* NUMBERS */
+.number{
+    position:absolute;
+    font-size:22px;
+    font-family:serif;
+    transform:translate(-50%,-50%);
+}
+
+/* HANDS */
+.hand{
+    position:absolute;
+    bottom:50%;
+    left:50%;
+    transform-origin:bottom;
+    transform:translateX(-50%) rotate(0deg);
+    border-radius:5px;
+}
+
+.hour{ height:70px; width:6px; background:black; }
+.minute{ height:95px; width:4px; background:black; }
+.second{ height:110px; width:2px; background:red; }
+
+</style>
+
+<script>
+
+    /*  CREATE PERFECT CIRCLE NUMBERS  */
+
+const numbersContainer = document.querySelector(".numbers");
+const radius = 130;
+const center = 150;
+
+for(let i = 1; i <= 12; i++){
+    const num = document.createElement("div");
+    num.className = "number";
+    num.innerText = i;
+
+    const angle = (i * 30 - 90) * Math.PI/180;
+
+    const x = center + radius * Math.cos(angle);
+    const y = center + radius * Math.sin(angle);
+
+    num.style.left = x + "px";
+    num.style.top = y + "px";
+
+    numbersContainer.appendChild(num);
+}
+
+/* CLOCK MOVEMENT */
+
+function updateClock(){
+    const now = new Date();
+
+    let sec = now.getSeconds();
+    let min = now.getMinutes();
+    let hr = now.getHours() % 12;
+
+    const secondDeg = sec * 6;
+    const minuteDeg = min * 6 + sec * 0.1;
+    const hourDeg = hr * 30 + min * 0.5;
+
+    document.getElementById("second-hand").style.transform =
+        `translateX(-50%) rotate(${secondDeg}deg)`;
+
+    document.getElementById("minute-hand").style.transform =
+        `translateX(-50%) rotate(${minuteDeg}deg)`;
+
+    document.getElementById("hour-hand").style.transform =
+        `translateX(-50%) rotate(${hourDeg}deg)`;
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+</script>
+
+</body>
+</html>
